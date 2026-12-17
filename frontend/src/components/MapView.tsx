@@ -23,10 +23,9 @@ export function MapView({ plan, selectedId, onSelect, hour, showHeat, focus }: P
   return (
     <MapContainer center={US_CENTER} zoom={5} minZoom={3} zoomSnap={0.25} zoomDelta={0.5} className="map" worldCopyJump>
       <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-        subdomains="abcd"
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         maxZoom={19}
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       />
       {plan && (
         <>

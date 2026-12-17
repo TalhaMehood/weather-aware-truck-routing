@@ -10,7 +10,7 @@ Plan a truck trip and see which route is safest to drive. You choose the origin,
 
 A map shows every route, checkpoint, ETA and risk level. A **0 to 48 hour heatmap** of the trip corridor comes with a time slider. Moving the slider also moves a truck marker along each route.
 
-**Live app:** _add your Render URL here_ · **Walkthrough video:** _add your Loom link here_
+**Live app:** https://weather-aware-truck-routing-production-be403647.up.railway.app · **Walkthrough video:** _add your Loom link here_
 
 Stack: Django 5 + Django REST Framework (API, planning logic), React 18 + TypeScript + Leaflet (UI), served as a single app.
 
@@ -58,7 +58,7 @@ cd frontend && npm test && npm run typecheck                # geometry and colou
 
 ### Deploy
 
-`render.yaml` is a Render blueprint: New, then Blueprint, then pick this repo. The Dockerfile works on any container host. No settings are required: every value has a default (see `.env.example`). Set `DJANGO_SECRET_KEY` if you want a fixed secret key; otherwise each process makes its own, which is safe because the app stores no users, sessions or signed data.
+The live app runs on Railway: New project, Deploy from GitHub repo, pick this repo. Railway builds the Dockerfile, and the app adds `RAILWAY_PUBLIC_DOMAIN` and Railway's health check host to `ALLOWED_HOSTS` on its own (health check path: `/api/health`). `render.yaml` is a Render blueprint for the same image, and the Dockerfile works on any container host. No settings are required: every value has a default (see `.env.example`). Set `DJANGO_SECRET_KEY` if you want a fixed secret key; otherwise each process makes its own, which is safe because the app stores no users, sessions or signed data.
 
 ---
 
